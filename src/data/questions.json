@@ -1,0 +1,49 @@
+[
+  {
+    "id": "gender",
+    "title": "Pro koho parfém hledáte?",
+    "multiple": false,
+    "options": [
+      { "value": "women", "label": "Pro ženy" },
+      { "value": "men", "label": "Pro muže" },
+      { "value": "any", "label": "Na tom nezáleží" }
+    ]
+  },
+  {
+    "id": "scentTypes",
+    "title": "Jaké vůně máte rádi?",
+    "multiple": true,
+    "options": [
+      { "value": "floral", "label": "Květinové", "hint": "růže, jasmín, pivoňka" },
+      { "value": "fruity", "label": "Ovocné", "hint": "broskev, jahoda, černý rybíz" },
+      { "value": "citrus", "label": "Citrusové", "hint": "citron, bergamot, grapefruit" },
+      { "value": "green", "label": "Zelené", "hint": "svěží listy, tráva, bylinky" },
+      { "value": "woody", "label": "Dřevité", "hint": "cedr, santal, vetiver" },
+      { "value": "oriental", "label": "Orientální", "hint": "ambra, koření, kadidlo" },
+      { "value": "gourmand", "label": "Sladké", "hint": "vanilka, karamel, čokoláda" },
+      { "value": "chypre", "label": "Chypre", "hint": "elegantní, mechová, pačuli" },
+      { "value": "fougere", "label": "Fougère", "hint": "aromatická, levandule, tonka" }
+    ]
+  },
+  {
+    "id": "occasion",
+    "title": "Kdy budete parfém nosit nejčastěji?",
+    "multiple": false,
+    "options": [
+      { "value": "daily", "label": "Každý den" },
+      { "value": "work", "label": "Do práce" },
+      { "value": "evening", "label": "Večer a na večírky" },
+      { "value": "special", "label": "Na zvláštní příležitosti" }
+    ]
+  },
+  {
+    "id": "intensity",
+    "title": "Jak výrazná má vůně být?",
+    "multiple": false,
+    "options": [
+      { "value": "light", "label": "Jemná", "hint": "decentní, blízko pleti" },
+      { "value": "medium", "label": "Střední", "hint": "znatelná, ale nevtíravá" },
+      { "value": "strong", "label": "Výrazná", "hint": "nepřehlédnutelná, dlouho vydrží" }
+    ]
+  }
+]
