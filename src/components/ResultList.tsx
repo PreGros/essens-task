@@ -49,7 +49,7 @@ export function ResultList({ products, questions, isExactMatch, onBack, onRestar
         <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(240px,320px))] justify-center gap-6">
           {products.map((product, index) => (
             <li key={product.id}>
-              <ProductCard product={product} tags={tagsFor(product)} highlight={index === 0 && products.length > 1} />
+              <ProductCard product={product} tags={tagsFor(product)} highlight={isExactMatch && index === 0 && products.length > 1} />
             </li>
           ))}
         </ul>
