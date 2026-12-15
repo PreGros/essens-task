@@ -73,7 +73,7 @@ Pokud se fotka produktu nenačte, zobrazí se zástupná ikona.
 
 ## Použití AI
 
-Při vývoji jsem jako pomocníka používal AI asistenta, hlavně na návrh struktury, vysvětlení neznámých konceptů Reactu a revizi kódu.
+Při vývoji jsem jako pomocníka používal AI asistenta na návrh struktury, návrh stylů v Tailwind CSS, psaní části kódu a jeho revizi. Rozhodnutí o řešení jsem dělal sám a celému kódu rozumím.
 
 ## Co bych dělal s více časem
 
