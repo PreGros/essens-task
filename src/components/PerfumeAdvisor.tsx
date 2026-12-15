@@ -1,10 +1,11 @@
 import { useMemo } from 'react'
 import type { Product, Question } from '../types'
 import { useQuiz } from '../hooks/useQuiz'
-import { recommend } from '../lib/recommend'
+import { matchesScent, recommend } from '../lib/recommend'
 import { toAnswers } from '../lib/answers'
 import { IntroScreen } from './IntroScreen'
 import { QuizStep } from './QuizStep'
+import { ResultList } from './ResultList'
 
 interface Props {
   products: Product[]
@@ -14,13 +15,18 @@ interface Props {
 export function PerfumeAdvisor({ products, questions }: Props) {
   const quiz = useQuiz(questions)
 
-  const results = useMemo(
-    () => (quiz.screen === 'results' ? recommend(products, toAnswers(quiz.selections)) : []),
-    [quiz.screen, quiz.selections, products],
-  )
+  const { results, isExactMatch } = useMemo(() => {
+    if (quiz.screen !== 'results') return { results: [], isExactMatch: false }
+    const answers = toAnswers(quiz.selections)
+    const results = recommend(products, answers)
+    return { results, isExactMatch: results.length > 0 && matchesScent(results[0], answers) }
+  }, [quiz.screen, quiz.selections, products])
+
+  // Kvíz je úzký kvůli čitelnosti, výsledky potřebují místo pro až 3 karty vedle sebe.
+  const width = quiz.screen === 'results' ? 'max-w-5xl' : 'max-w-2xl'
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className={`mx-auto w-full ${width}`}>
       {quiz.screen === 'intro' && <IntroScreen onStart={quiz.start} />}
 
       {quiz.screen === 'quiz' && (
@@ -38,18 +44,13 @@ export function PerfumeAdvisor({ products, questions }: Props) {
       )}
 
       {quiz.screen === 'results' && (
-        // Dočasný bare výpis
-        <section aria-labelledby="results-title">
-          <h2 id="results-title" className="text-2xl font-semibold">Doporučujeme vám</h2>
-          <ul className="mt-4 list-disc pl-6">
-            {results.map((p) => (
-              <li key={p.id}>{p.name} – {p.price} €</li>
-            ))}
-          </ul>
-          <button type="button" onClick={quiz.restart} className="mt-6 underline">
-            Začít znovu
-          </button>
-        </section>
+        <ResultList
+          products={results}
+          questions={questions}
+          isExactMatch={isExactMatch}
+          onBack={quiz.back}
+          onRestart={quiz.restart}
+        />
       )}
     </div>
   )

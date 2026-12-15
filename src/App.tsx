@@ -8,7 +8,7 @@ const questions = questionsData as Question[]
 
 function App() {
   return (
-    <main className="min-h-screen bg-neutral-50 px-4 py-12 sm:py-20">
+    <main className="min-h-screen px-4 py-12 sm:py-20">
       <PerfumeAdvisor products={products} questions={questions} />
     </main>
   )

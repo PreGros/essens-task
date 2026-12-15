@@ -49,7 +49,7 @@ export function QuizStep({ question, step, total, selected, canContinue, onChang
 
       <fieldset className="mt-8" aria-describedby={showError ? errorId : undefined}>
         <legend className="contents">
-          <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+          <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-brand outline-none">
             {question.title}
           </h2>
         </legend>
@@ -63,8 +63,8 @@ export function QuizStep({ question, step, total, selected, canContinue, onChang
             return (
               <label
                 key={option.value}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition has-focus-visible:outline-2 has-focus-visible:outline-neutral-900 ${
-                  checked ? 'border-neutral-900 bg-white shadow-sm' : 'border-neutral-300 bg-white/60 hover:border-neutral-500'
+                className={`flex cursor-pointer items-start gap-3 border p-4 transition has-focus-visible:outline-2 has-focus-visible:outline-brand ${
+                  checked ? 'border-brand bg-light-blue shadow-sm' : 'border-neutral-300 bg-white hover:border-brand'
                 }`}
               >
                 <input
@@ -73,7 +73,7 @@ export function QuizStep({ question, step, total, selected, canContinue, onChang
                   value={option.value}
                   checked={checked}
                   onChange={() => toggle(option.value)}
-                  className="mt-1 accent-neutral-900"
+                  className="mt-1 accent-brand"
                 />
                 <span>
                   <span className="block font-medium">{option.label}</span>
@@ -95,13 +95,13 @@ export function QuizStep({ question, step, total, selected, canContinue, onChang
         <button
           type="button"
           onClick={onBack}
-          className="rounded-full px-6 py-3 font-medium text-neutral-700 hover:bg-neutral-200"
+          className="border border-brand px-6 py-3 font-medium text-brand hover:bg-light-blue"
         >
           Zpět
         </button>
         <button
           type="submit"
-          className="rounded-full bg-neutral-900 px-8 py-3 font-medium text-white hover:bg-neutral-700"
+          className="bg-brand px-8 py-3 font-medium text-white hover:bg-brand-hover"
         >
           {isLast ? 'Zobrazit doporučení' : 'Pokračovat'}
         </button>

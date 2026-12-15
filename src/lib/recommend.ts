@@ -52,3 +52,8 @@ export function recommend(products: Product[], answers: Answers, limit = 3): Pro
     .slice(0, limit)
     .map((r) => r.product)
 }
+
+export function matchesScent(product: Product, answers: Answers): boolean {
+  const wanted = answers.scentTypes ?? []
+  return product.scentTypes.some((s) => wanted.includes(s))
+}

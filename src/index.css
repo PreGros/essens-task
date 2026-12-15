@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+@theme {
+  /* Font (načítá se přes @fontsource/roboto v main.tsx) */
+  --font-sans: "Roboto", sans-serif;
+
+  /* Hlavní barvy ESSENS */
+  --color-brand: #002e5d;
+  --color-brand-hover: #001f40;
+  --color-brand-foreground: #ffffff;
+
+  /* Doplňkové barvy ESSENS */
+  --color-light-blue: #eff5fa;
+  --color-darker-blue: #a3b1c6; /* jen rámečky, ne text (nízký kontrast) */
+  --color-highlight: #dc0069;
+
+  /* Pozadí a text */
+  --color-surface: #ffffff;
+  --color-text: #333333;
+  --color-link: #000000;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-surface text-text;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

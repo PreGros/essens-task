@@ -16,9 +16,9 @@ export function ProgressBar({ current, total }: Props) {
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={current}
-        className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200"
+        className="mt-2 h-1.5 w-full overflow-hidden bg-light-blue"
       >
-        <div className="h-full bg-neutral-900 transition-all" style={{ width: `${percent}%` }} />
+        <div className="h-full bg-brand transition-all" style={{ width: `${percent}%` }} />
       </div>
     </div>
   )
