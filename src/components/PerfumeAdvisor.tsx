@@ -22,7 +22,7 @@ export function PerfumeAdvisor({ products, questions }: Props) {
     return { results, isExactMatch: results.length > 0 && matchesScent(results[0], answers) }
   }, [quiz.screen, quiz.selections, products])
 
-  // Kvíz je úzký kvůli čitelnosti, výsledky potřebují místo pro až 3 karty vedle sebe.
+  // výsledky potřebují místo až pro 3 karty vedle sebe
   const width = quiz.screen === 'results' ? 'max-w-5xl' : 'max-w-2xl'
 
   return (
