@@ -71,6 +71,10 @@ Fotografie produktů pochází z e-shopu ESSENS a jsou použity pouze pro účel
 
 Pokud se fotka produktu nenačte, zobrazí se zástupná ikona.
 
+## Použití AI
+
+Při vývoji jsem jako pomocníka používal AI asistenta, hlavně na návrh struktury, vysvětlení neznámých konceptů Reactu a revizi kódu.
+
 ## Co bych dělal s více časem
 
 - Otestovat komponenty nejen logiku.
