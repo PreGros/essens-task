@@ -2,6 +2,8 @@
 
 Interaktivní komponenta, která zákazníkovi pomůže vybrat parfém podle jeho preferencí. Zákazník odpoví na 4 krátké otázky a dostane 1–3 doporučené produkty s fotografií, názvem, popisem a cenou.
 
+**Živé demo:** https://essens-task.vercel.app/
+
 ## Spuštění
 
 Vyžaduje Node.js 20.19+ nebo 22.12+ (vyvíjeno na Node 22).
